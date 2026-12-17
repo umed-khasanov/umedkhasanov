@@ -5,37 +5,47 @@ const cvUrl = '/umedkhasanovCV.pdf'
 const cvDownloadName = 'Umedchon-Khasanov-CV.pdf'
 
 const skills = [
-  { title: 'Backend', items: ['Java 21', 'Spring Boot', 'Spring Data JPA / Hibernate', 'Spring Security, JWT', 'REST APIs', 'PostgreSQL', 'Docker', 'Maven', 'Git'] },
-  { title: 'Frontend and design', items: ['Vue.js', 'JavaScript', 'HTML, CSS', 'Figma', 'UI/UX design', 'Adobe Photoshop, Illustrator', 'After Effects, Premiere Pro'] }
+  { title: 'Design', items: ['Figma', 'UI/UX design', 'Brand identity', 'Adobe Photoshop, Illustrator', 'After Effects, Premiere Pro'] },
+  { title: 'Development', items: ['HTML, CSS', 'Java, Spring Boot', 'SQL, REST APIs', 'Docker, Git'] }
 ]
 
 type Category = 'Backend' | 'Design'
-const filters: Array<'All' | Category> = ['All', 'Backend', 'Design']
+const filters: Array<'All' | Category> = ['All', 'Design', 'Backend']
 const activeFilter = ref<'All' | Category>('All')
 
 const projects: Array<{ name: string; category: Category; description: string; tech: string[]; link?: string; note?: string }> = [
   {
+    name: 'Creato',
+    category: 'Design',
+    description: 'Online student gallery where students showcase creative work and employers discover talent. Group project (IDM3). I designed the brand identity and UI.',
+    tech: ['Figma', 'Brand identity', 'UI/UX'],
+  },
+  {
     name: 'TicketStream',
     category: 'Backend',
-    description: 'Secure ticket booking REST API with JWT authentication and role-based access, request validation and a PostgreSQL database.',
-    tech: ['Java 21', 'Spring Boot 4', 'Spring Data JPA', 'Spring Security', 'PostgreSQL'],
+    description: 'Secure ticket booking REST API with JWT authentication and role-based access, request validation and data access through Spring Data JPA.',
+    tech: ['Java 21', 'Spring Boot 4', 'Spring Data JPA', 'Spring Security'],
     link: 'https://github.com/umed-khasanov/TicketStream-Secure-Ticket-Booking-REST-API'
   },
   {
     name: 'GradeTracker',
     category: 'Backend',
     description: 'REST API for managing student academic records: CRUD operations, validation, centralised exception handling and a clean layered architecture.',
-    tech: ['Java', 'Spring Boot', 'Spring Data JPA', 'PostgreSQL'],
+    tech: ['Java', 'Spring Boot', 'Spring Data JPA'],
     link: 'https://github.com/umed-khasanov/gradetracker'
-  },
-  {
-    name: 'Creato',
-    category: 'Design',
-    description: 'Online student gallery where students showcase creative work and employers discover talent. Group project (IDM3). I lead the brand identity and UI design.',
-    tech: ['Figma', 'Brand identity', 'UI/UX'],
-    note: 'Case study coming soon'
   }
 ]
+
+const creato = {
+  overview: 'Creato is a showcase platform for TUS students. Students publish their creative work and submit it to themed showcases, administrators review it, and employers browse and save the projects they like.',
+  role: 'I created the brand identity and designed the whole UI, covering the student, administrator and employer flows.',
+  roles: [
+    { title: 'Student', text: 'Create, edit and delete projects, submit them to open showcases and follow each status from draft to approved.' },
+    { title: 'Administrator', text: 'Create and manage showcases, review the submission queue, approve, reject or remove work.' },
+    { title: 'Employer', text: 'Browse student projects, save the interesting ones and manage the saved list.' }
+  ],
+  details: 'The prototype covers the full journey in each role, including empty states, form errors, confirmation pop-ups and success messages.'
+}
 
 const visibleProjects = computed(() =>
   activeFilter.value === 'All' ? projects : projects.filter((p) => p.category === activeFilter.value)
@@ -48,21 +58,30 @@ const education = [
     org: 'Technological University of the Shannon (TUS)',
     location: 'Limerick',
     points: [
-      'Specialising in Java backend development: Spring Boot, Spring Data JPA, PostgreSQL and Docker.',
-      'Coursework also covers UI/UX design, Unity and interactive media.'
+      'Coursework covers UI/UX design and interactive media.',
+      'Also studying Java backend development: Spring Boot, Spring Data JPA and Docker.'
     ]
   }
 ]
 
 const experience = [
   {
+    period: 'From January 2027',
+    title: 'Design Intern',
+    org: 'VMotion IT Solutions',
+    url: 'https://vmotionitsolutions.com/',
+    location: 'Limerick',
+    points: [
+      'UI/UX, social media and marketing design.'
+    ]
+  },
+  {
     period: 'May 2025 — Present',
     title: 'Commis Chef',
     org: "Rosie's Bar",
     location: 'Aghada, Co. Cork',
     points: [
-      'Prep, cook and plate dishes during busy service as part of a small kitchen team.',
-      'Work to food safety and hygiene standards under time pressure.'
+      'Prep, cook and plate dishes as part of the kitchen team in a busy restaurant, keeping to food safety standards during service.'
     ]
   },
   {
@@ -130,12 +149,12 @@ onUnmounted(() => observer?.disconnect())
         <h1 class="hero-name">Umedchon<br />Khasanov<span class="hero-dot" aria-hidden="true">.</span></h1>
         <div class="hero-grid">
           <p class="hero-text">
-            I build secure, well-structured backend systems with Java and Spring Boot. Alongside that I work in UI/UX design, so I think about how software works and how it feels to use.
+            I design interfaces and brand identities that are clear and easy to use. I also write Java and Spring Boot code, so my designs take into account how software is actually built.
           </p>
           <div class="hero-side">
             <p class="availability">
               <span class="availability-dot" aria-hidden="true"></span>
-              Open to a work placement from January 2027
+              Design intern at VMotion IT Solutions from January 2027
             </p>
             <div class="hero-links">
               <a :href="cvUrl" target="_blank" rel="noopener noreferrer" class="btn btn--solid">View CV</a>
@@ -169,10 +188,26 @@ onUnmounted(() => observer?.disconnect())
               <h3 class="project-name">{{ project.name }}</h3>
               <p class="project-desc">{{ project.description }}</p>
               <p class="project-tech">{{ project.tech.join(' / ') }}</p>
+              <details v-if="project.name === 'Creato'" class="case">
+                <summary>View case study</summary>
+                <p>{{ creato.overview }}</p>
+                <p><strong>My role.</strong> {{ creato.role }}</p>
+                <dl>
+                  <template v-for="role in creato.roles" :key="role.title">
+                    <dt>{{ role.title }}</dt>
+                    <dd>{{ role.text }}</dd>
+                  </template>
+                </dl>
+                <p>{{ creato.details }}</p>
+              </details>
             </div>
             <div class="project-side">
               <span class="project-cat">{{ project.category }}</span>
               <a v-if="project.link" :href="project.link" target="_blank" rel="noopener noreferrer" class="project-link">Source code ↗</a>
+              <template v-else-if="project.name === 'Creato'">
+                <a href="https://www.behance.net/gallery/258414033/Creato-Brand-Identity" target="_blank" rel="noopener noreferrer" class="project-link">Brand identity ↗</a>
+                <a href="https://www.behance.net/gallery/258403921/Online-Showcase-Platform-for-Student-Creative-Work" target="_blank" rel="noopener noreferrer" class="project-link">Platform design ↗</a>
+              </template>
               <span v-else class="project-note">{{ project.note }}</span>
             </div>
           </li>
@@ -217,7 +252,10 @@ onUnmounted(() => observer?.disconnect())
             <span class="timeline-date">{{ job.period }}</span>
             <div>
               <h4 class="timeline-title">{{ job.title }}</h4>
-              <p class="timeline-org">{{ job.org }}, {{ job.location }}</p>
+              <p class="timeline-org">
+                <a v-if="job.url" :href="job.url" target="_blank" rel="noopener noreferrer" class="inline-link">{{ job.org }}</a>
+                <template v-else>{{ job.org }}</template>, {{ job.location }}
+              </p>
               <ul class="timeline-points">
                 <li v-for="point in job.points" :key="point">{{ point }}</li>
               </ul>
@@ -230,7 +268,7 @@ onUnmounted(() => observer?.disconnect())
         <h2 class="block-title">Contact</h2>
         <div class="contact-grid">
           <p class="contact-text">
-            I'm looking for a work placement from January 2027, ideally in Java backend development. If you have an opportunity or want to talk about a project, send me a message or email
+            From January 2027 I'm on a design placement at VMotion IT Solutions. If you want to talk about a design project or a future opportunity, send me a message or email
             <a href="mailto:humed256@gmail.com" class="inline-link">humed256@gmail.com</a>.
           </p>
 
@@ -331,6 +369,11 @@ onUnmounted(() => observer?.disconnect())
 .project-link { font-size: 14px; border-bottom: 1px solid var(--orange); padding-bottom: 1px; }
 .project-link:hover { color: var(--cobalt); border-bottom-color: var(--cobalt); }
 .project-note { font-size: 13px; color: var(--muted); }
+
+.case { margin-top: 18px; max-width: 620px; }
+.case summary { cursor: pointer; width: fit-content; font-size: 14px; border-bottom: 1px solid var(--orange); }
+.case p, .case dl { margin-top: 14px; font-size: 15px; }
+.case dt { font-weight: 600; margin-top: 10px; }
 
 .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
 .skill-title { font-family: var(--font-head); font-weight: 600; font-size: 20px; margin-bottom: 16px; }
